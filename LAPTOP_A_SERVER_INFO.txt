@@ -1,0 +1,168 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║              LAPTOP A: SERVER CONFIGURATION FOR NETWORK ACCESS                 ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+🖥️  LAPTOP A (SERVER) CONFIGURATION
+════════════════════════════════════════════════════════════════════════════════
+
+Server Address:      192.168.1.6
+Port:                8000
+Full URL:            http://192.168.1.6:8000
+
+Database:            SQLite (database/database.sqlite)
+Database Status:     ✅ Ready with all migrations
+
+Latest Features:
+  ✅ Phone number validation (numbers only, max 20)
+  ✅ Book loan approval system
+  ✅ Admin/Petugas approval dashboard
+  ✅ Member pending status dashboard
+
+════════════════════════════════════════════════════════════════════════════════
+
+📋 TO START SERVER (DI LAPTOP A):
+════════════════════════════════════════════════════════════════════════════════
+
+Terminal command:
+
+   cd c:\Users\USER\perpustakaan
+   php artisan serve --host=0.0.0.0 --port=8000
+
+Expected output:
+
+   Laravel development server started: http://0.0.0.0:8000
+
+Keep terminal open! DO NOT CLOSE!
+
+════════════════════════════════════════════════════════════════════════════════
+
+🌐 FOR LAPTOP B (CLIENT):
+════════════════════════════════════════════════════════════════════════════════
+
+Di browser Laptop B, akses:
+
+   http://192.168.1.6:8000
+
+Langkah:
+1. Clear cache: Ctrl + Shift + Delete → All time → Clear
+2. Buka: http://192.168.1.6:8000
+3. Hard refresh: Ctrl + F5
+4. Test fitur register dan approval
+5. Seharusnya sama seperti Laptop A ✅
+
+════════════════════════════════════════════════════════════════════════════════
+
+🔐 TEST CREDENTIALS (Jika ingin login sebagai admin):
+════════════════════════════════════════════════════════════════════════════════
+
+Default test accounts (dari DatabaseSeeder):
+
+Admin Account:
+  Email: admin@perpustakaan.local
+  Password: password
+
+Petugas Account:
+  Email: petugas@perpustakaan.local
+  Password: password
+
+Member Account:
+  Bisa register baru via: http://192.168.1.6:8000/register
+
+════════════════════════════════════════════════════════════════════════════════
+
+⚠️  IMPORTANT NOTES:
+════════════════════════════════════════════════════════════════════════════════
+
+1. Both laptops MUST be on same network (same WiFi or LAN)
+
+2. Firewall might block port 8000:
+   - Disable firewall OR
+   - Add exception for port 8000 in firewall settings
+
+3. If "Connection refused":
+   - Check IP address is correct: ipconfig | findstr "IPv4"
+   - Check server is running in terminal
+   - Check firewall
+   - Try ping from Laptop B: ping 192.168.1.6
+
+4. Database is shared:
+   - Any changes in Laptop A will reflect in Laptop B
+   - Any changes in Laptop B will reflect in Laptop A
+   - They access same SQLite database
+
+5. Keep terminal open as long as testing:
+   - Don't close the "php artisan serve" terminal
+   - Closing it will stop server for all laptops
+
+════════════════════════════════════════════════════════════════════════════════
+
+✅ VERIFICATION CHECKLIST:
+════════════════════════════════════════════════════════════════════════════════
+
+Laptop A:
+  [ ] Server running: php artisan serve --host=0.0.0.0 --port=8000
+  [ ] Terminal showing "Server running..."
+  [ ] Database migrated: php artisan migrate (if not done)
+  [ ] Can access locally: http://127.0.0.1:8000
+
+Laptop B:
+  [ ] Same network as Laptop A (ping works)
+  [ ] Browser cache cleared (Ctrl + Shift + Delete)
+  [ ] Can access: http://192.168.1.6:8000
+  [ ] Phone number field only accepts numbers
+  [ ] Dashboard shows approval features
+  [ ] Both laptops show SAME features ✅
+
+════════════════════════════════════════════════════════════════════════════════
+
+🆘 TROUBLESHOOTING:
+════════════════════════════════════════════════════════════════════════════════
+
+Problem: "Connection refused" atau "Refused to connect"
+Solution:
+  1. Check server running at Laptop A: php artisan serve --host=0.0.0.0 --port=8000
+  2. Check IP: ipconfig | findstr "IPv4"
+  3. Check firewall (disable or add exception for port 8000)
+  4. Try ping: ping 192.168.1.6 (dari Laptop B)
+
+Problem: "This site can't be reached"
+Solution:
+  1. Verify IP address is correct
+  2. Check URL format: http://192.168.1.6:8000 (not https)
+  3. Server still running?
+  4. Same network?
+
+Problem: Page showing old version / cache issue
+Solution:
+  1. Clear browser cache: Ctrl + Shift + Delete
+  2. Hard refresh: Ctrl + F5
+  3. Or use Incognito mode: Ctrl + Shift + N
+
+Problem: Login error atau 500 error
+Solution:
+  1. Laptop A: php artisan migrate
+  2. Laptop A: php artisan cache:clear
+  3. Laptop A: Restart server (Ctrl + C, then start again)
+  4. Laptop B: Refresh browser
+
+Problem: Database out of sync
+Solution:
+  1. Both laptops access SAME database file
+  2. No need to sync - automatic!
+  3. Just make sure both use same URL: http://192.168.1.6:8000
+
+════════════════════════════════════════════════════════════════════════════════
+
+📞 For support:
+  1. Check this file first (most solutions here)
+  2. Read SETUP_NETWORK_SYNC.txt for detailed guide
+  3. Check DEBUGGING_CHECKLIST.txt for advanced debugging
+  4. Contact developer if still stuck
+
+════════════════════════════════════════════════════════════════════════════════
+
+Generated: 2026-07-27
+IP Address Confirmed: 192.168.1.6
+Port: 8000
+
+════════════════════════════════════════════════════════════════════════════════

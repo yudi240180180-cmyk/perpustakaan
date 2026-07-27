@@ -1,0 +1,97 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║        QUICK SETUP: LAPTOP B SYNC DENGAN LAPTOP A (3 LANGKAH MUDAH)           ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+🎯 TUJUAN: Laptop B bisa akses dan test server di Laptop A
+
+════════════════════════════════════════════════════════════════════════════════
+LANGKAH 1️⃣ : SETUP SERVER DI LAPTOP A (SEKARANG)
+════════════════════════════════════════════════════════════════════════════════
+
+Di Laptop A, buka Terminal:
+
+   cd c:\Users\USER\perpustakaan
+   php artisan serve --host=0.0.0.0 --port=8000
+
+✅ Tunggu sampai muncul: "Laravel development server started..."
+
+JANGAN TUTUP TERMINAL INI!
+
+════════════════════════════════════════════════════════════════════════════════
+LANGKAH 2️⃣ : BERI TAHU LAPTOP B URL UNTUK AKSES
+════════════════════════════════════════════════════════════════════════════════
+
+Kasih tahu teman di Laptop B untuk buka URL ini di browser:
+
+   http://192.168.1.6:8000
+
+(Ganti 192.168.1.6 jika IP Laptop A berbeda - cek dengan: ipconfig | findstr IPv4)
+
+════════════════════════════════════════════════════════════════════════════════
+LANGKAH 3️⃣ : LAPTOP B - CLEAR CACHE & TEST
+════════════════════════════════════════════════════════════════════════════════
+
+Di Laptop B:
+
+1. Clear browser cache:
+   Tekan: Ctrl + Shift + Delete
+   Select: "All time"
+   Clear: cache, cookies, service worker
+   Click: "Clear data"
+
+2. Buka: http://192.168.1.6:8000
+
+3. Hard refresh: Ctrl + F5
+
+4. Test fitur:
+   ✓ Register: No. telepon hanya angka?
+   ✓ Admin: ada "Peminjaman Menunggu Konfirmasi"?
+
+✅ Seharusnya SAMA dengan Laptop A!
+
+════════════════════════════════════════════════════════════════════════════════
+❓ JIKA MASIH TIDAK BISA
+════════════════════════════════════════════════════════════════════════════════
+
+Checklist:
+
+[ ] Server Laptop A masih running? (Terminal belum di-close?)
+[ ] IP address benar? (http://192.168.1.6:8000 sesuai ipconfig?)
+[ ] Laptop A & B same network? (WiFi atau LAN yang sama?)
+[ ] Browser cache sudah clear? (Ctrl + Shift + Delete)
+[ ] Firewall Laptop A allow port 8000?
+
+Kalau masih tidak bisa:
+1. Baca file: SETUP_NETWORK_SYNC.txt
+2. Baca file: DEBUGGING_CHECKLIST.txt
+3. Atau hubungi developer
+
+════════════════════════════════════════════════════════════════════════════════
+✅ EXPECTED RESULT
+════════════════════════════════════════════════════════════════════════════════
+
+Setelah setup selesai:
+
+Laptop A:
+  ✓ Terminal running server
+  ✓ Database file at: database/database.sqlite
+  ✓ Akses lokal: http://127.0.0.1:8000
+
+Laptop B:
+  ✓ Bisa akses: http://192.168.1.6:8000
+  ✓ Melihat fitur terupdate (phone validation + approval system)
+  ✓ Share database dengan Laptop A
+  ✓ Real-time sync (data changes muncul di kedua laptop)
+
+════════════════════════════════════════════════════════════════════════════════
+
+📌 PENTING: Kedua laptop akses DATABASE YANG SAMA
+
+Jadi:
+- Jika A register user baru → B bisa lihat user itu
+- Jika B borrow book → A bisa lihat peminjaman itu
+- Semua perubahan otomatis sync!
+
+No hosting needed. Network access sudah cukup untuk testing! 🚀
+
+════════════════════════════════════════════════════════════════════════════════
