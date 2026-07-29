@@ -84,7 +84,7 @@
                             <input type="checkbox" class="form-check-input" id="remember" name="remember">
                             <label class="form-check-label text-muted" for="remember">Ingat saya</label>
                         </div>
-                        <a href="#" class="text-decoration-none fw-semibold">Lupa password?</a>
+                        <a href="{{ route('password.request') }}" class="text-decoration-none fw-semibold text-primary">Lupa password?</a>
                     </div>
 
                     <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm mb-4 fs-6">

@@ -139,7 +139,15 @@
 
                         <div class="mb-3">
                             <label class="form-label small fw-semibold text-secondary">Alamat Tempat Tinggal</label>
-                            <textarea class="form-control fs-6" name="alamat" rows="3" placeholder="Masukkan alamat lengkap sesuai KTP/KTM" required>{{ old('alamat') }}</textarea>
+                            <textarea class="form-control fs-6 @error('alamat') is-invalid @enderror" 
+                                      name="alamat" 
+                                      rows="3" 
+                                      placeholder="Masukkan alamat lengkap sesuai KTP/KTM" 
+                                      required>{{ old('alamat') }}</textarea>
+                            @error('alamat')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                            <small class="text-muted d-block mt-1">Harus mengandung minimal satu huruf, tidak boleh hanya angka</small>
                         </div>
 
                         <div class="mb-3">

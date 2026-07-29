@@ -42,7 +42,11 @@ class RegisteredUserController extends Controller
                 'digits_between:1,20',  // Hanya angka, minimal 1 digit, maksimal 20 digit
                 'regex:/^[0-9]+$/',      // Memastikan hanya mengandung angka
             ],
-            'alamat'        => ['required', 'string'],
+            'alamat'        => [
+                'required',
+                'string',
+                'regex:/[a-zA-Z]/',  // Harus mengandung minimal satu huruf
+            ],
             'password'      => [
                 'required',
                 'confirmed',
@@ -52,6 +56,7 @@ class RegisteredUserController extends Controller
         ], [
             'no_telepon.digits_between' => 'Nomor telepon harus berupa angka dengan panjang 1-20 digit.',
             'no_telepon.regex' => 'Nomor telepon hanya boleh berisi angka.',
+            'alamat.regex' => 'Alamat harus mengandung minimal satu huruf, tidak boleh hanya angka.',
             'password.regex' => 'Password harus mengandung minimal satu huruf dan satu angka.',
             'password.min' => 'Password minimal harus 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak sesuai dengan password yang Anda masukkan.',
