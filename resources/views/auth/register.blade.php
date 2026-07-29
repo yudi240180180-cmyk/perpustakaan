@@ -134,7 +134,6 @@
                             @error('no_telepon')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
-                            <small class="text-muted d-block mt-1">Hanya angka, maksimal 20 digit</small>
                         </div>
 
                         <div class="mb-3">
@@ -147,7 +146,6 @@
                             @error('alamat')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
-                            <small class="text-muted d-block mt-1">Harus mengandung minimal satu huruf, tidak boleh hanya angka</small>
                         </div>
 
                         <div class="mb-3">
@@ -159,7 +157,6 @@
                             @error('password')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
-                            <small class="text-muted d-block mt-1">Minimal 8 karakter, harus gabungan angka dan huruf (contoh: Password123)</small>
                         </div>
 
                         <div class="mb-4">
